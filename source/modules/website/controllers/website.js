@@ -8,6 +8,6 @@ module.exports = function(app, router) {
      * Method : GET
      */
     app.get('/', function(req, res, next) {
-        res.render('website/index', { title: 'Home' });
+        res.render('modules/website/views/index', { title: 'Home' });
     });
 }
