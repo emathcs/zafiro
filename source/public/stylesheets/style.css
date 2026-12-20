@@ -1,10 +1,15 @@
 body {
     padding: 50px;
-    font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    font: 16px/26px Montserrat, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
     color: #00B7FF;
+}
+
+h1 {
+    font-weight: bold;
 }
 
 .panel {
