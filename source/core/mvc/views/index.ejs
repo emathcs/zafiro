@@ -1,0 +1,35 @@
+<%- include('../../../views/layouts/system/header') %>
+
+<div class="col-12">
+    <a href="#" class="btn btn-primary btn-sm">Add</a>
+
+    <table class="table table-bordered table-striped table-sm">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Username</th>
+                <th scope="col">Role</th>
+                <th scope="col" colspan="3" class="td-action">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Leon</td>
+                <td>Admin</td>
+                <td class="td-action">
+                    <a href="#" class="btn btn-sm btn-secondary">View</a>
+                </td>
+                <td class="td-action">
+                    <a href="#" class="btn btn-sm btn-success">Edit</a>
+                </td>
+                <td class="td-action">
+                    <a href="#" class="btn btn-sm btn-warning">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<%- include('../../../views/layouts/system/footer') %>
