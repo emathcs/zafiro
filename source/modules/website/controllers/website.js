@@ -2,13 +2,7 @@
  * Website module
  */
 
-function getNavLink() {
-     return {
-         'home'    : '',
-         'about'   : '',
-         'contact' : '',
-     };
-}
+const getNavLink = require('../tools/menu');
 
 module.exports = function(app) {
 
