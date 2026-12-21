@@ -22,7 +22,7 @@ h1 {
     padding: 0;
 }
 
-.panel h1 .navbar-brand {
+h1 .navbar-brand {
     font-size: unset;
     padding: unset;
 }
@@ -40,4 +40,9 @@ h2 .navbar-brand {
 .nav-link {
     color: #2C67F6;
     font-weight: 500;
+}
+
+/* Container */
+.main {
+    margin-top: 2rem;
 }
