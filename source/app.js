@@ -27,6 +27,9 @@ var router = express.Router();
 
 require('./modules/website/init')(app);
 
+// Users
+require('./core/mvc/init')(app);
+
 /**
  * End modules
  */
