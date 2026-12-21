@@ -16,8 +16,15 @@
                 <!-- Menu -->
                 <nav class="navbar navbar-expand-lg">
                     <div class="container-fluid">
-                        <h1>
-                            <a class="navbar-brand" href="#"><%= title %></a>
+                            <% if ('Home' == title) { %>
+                                <h1>
+                                    <a class="navbar-brand" href="/">Zafiro</a>
+                                </h1>
+                            <% } else { %>
+                                <h2>
+                                    <a class="navbar-brand" href="/">Zafiro</a>
+                                </h2>
+                            <% } %>
                         </h1>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
@@ -25,13 +32,13 @@
                         <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
                             <ul class="navbar-nav">
                                 <li class="nav-item">
-                                    <a class="nav-link active" aria-current="page" href="/">Home</a>
+                                    <a class="nav-link <%= navLinkCss.home %>" aria-current="page" href="/">Home</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="/about">About</a>
+                                    <a class="nav-link <%= navLinkCss.about %>" href="/about">About</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="/contact">Contact</a>
+                                    <a class="nav-link <%= navLinkCss.contact %>" href="/contact">Contact</a>
                                 </li>
                             </ul>
                         </div>

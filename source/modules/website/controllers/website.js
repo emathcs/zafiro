@@ -2,13 +2,24 @@
  * Website module
  */
 
-module.exports = function(app, router) {
+function getNavLink() {
+     return {
+         'home'    : '',
+         'about'   : '',
+         'contact' : '',
+     };
+}
+
+module.exports = function(app) {
+
     /**
      * URL    : /
      * Method : GET
      */
     app.get('/', function(req, res, next) {
-        res.render('modules/website/views/index', { title: 'Home' });
+        var navLinkCss = getNavLink();
+        navLinkCss.home = 'active';
+        res.render('modules/website/views/index', { title: 'Home', navLinkCss: navLinkCss });
     });
 
     /**
@@ -16,7 +27,9 @@ module.exports = function(app, router) {
      * Method : GET
      */
     app.get('/about', function(req, res, next) {
-        res.render('modules/website/views/about', { title: 'About' });
+        var navLinkCss = getNavLink();
+        navLinkCss.about = 'active';
+        res.render('modules/website/views/about', { title: 'About', navLinkCss: navLinkCss });
     });
 
     /**
@@ -24,6 +37,8 @@ module.exports = function(app, router) {
      * Method : GET
      */
     app.get('/contact', function(req, res, next) {
-        res.render('modules/website/views/contact', { title: 'Contact' });
+        var navLinkCss = getNavLink();
+        navLinkCss.contact = 'active';
+        res.render('modules/website/views/contact', { title: 'Contact', navLinkCss: navLinkCss });
     });
 }
