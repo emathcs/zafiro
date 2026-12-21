@@ -1,7 +1,8 @@
 body {
     padding: 50px;
-    font: 16px/26px Montserrat, sans-serif;
+    font: 15px/26px Montserrat, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1 {
@@ -14,4 +15,29 @@ h1 {
     padding-bottom: 15px;
     border-radius: 10px;
     box-shadow: rgba(3, 27, 78, 0.25) 0px 0px 20px;
+}
+
+/* Menu */
+.panel h1 {
+    padding: 0;
+}
+
+.panel h1 .navbar-brand {
+    font-size: unset;
+    padding: unset;
+}
+
+h2 .navbar-brand {
+    font-weight: bold;
+    font-size: calc(1.375rem + 1.5vw);
+}
+@media (min-width: 1200px) {
+    h2 .navbar-brand {
+        font-size: 2.5rem;
+    }
+}
+
+.nav-link {
+    color: #2C67F6;
+    font-weight: 500;
 }
