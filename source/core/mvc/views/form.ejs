@@ -1,16 +1,20 @@
 <form>
-    <div class="mb-3">
-        <label for="exampleFormControlInput1" class="form-label">Username</label>
-        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
-    </div>
-    <div class="mb-3">
-        <label for="exampleFormControlTextarea1" class="form-label">Role</label>
-        <select class="form-select" aria-label="Default select example">
-            <option selected>Select a role</option>
-            <option value="1">Admin</option>
-            <option value="2">User</option>
-        </select>
-    </div>
+    <% for (let input of form.inputs) { %>
+        <div class="mb-3">
+            <label for="<%= input.name %>" class="form-label"><%= input.label %></label>
+            <% if ('select' === input.type) { %>
+                <select class="form-select" aria-label="<%= input.label %>" <%= input.required %>>
+                    <option selected>Select an option</option>
+                    <% for (let option of input.options) { %>
+                        <option value="<%= option.value %>"><%= option.label %></option>
+                    <% } %>
+                </select>
+            <% } else { %>
+                <input type="<%= input.type %>" class="form-control" id="<%= input.name %>" name="<%= input.name %>" placeholder="<%= input.placeholder %>" <%= input.required %>>
+            <% } %>
+        </div>
+    <% } %>
+
     <div class="mb-3">
         <button type="submit" class="btn btn-primary"><%= label %></button>
         <a href="/users" class="btn btn-secondary">Go to <%= entity %></a>
