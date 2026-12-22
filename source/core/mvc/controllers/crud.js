@@ -16,7 +16,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
      app.get('/users/add', function(req, res) {
-         res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information });
+         res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.form });
      });
 
     /**
@@ -32,6 +32,6 @@ module.exports = function(app, Module) {
      * Method : GET
      */
      app.get('/users/edit', function(req, res) {
-         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information  });
+         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.form });
      });
 }
