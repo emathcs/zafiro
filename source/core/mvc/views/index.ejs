@@ -1,8 +1,9 @@
 <%- include('../../../views/layouts/system/header') %>
 
 <div class="col-12">
-    <a href="#" class="btn btn-primary btn-sm">Add</a>
-
+    <a href="/users/add" class="btn btn-primary btn-sm">Add</a>
+    <br/>
+    <br/>
     <table class="table table-bordered table-striped table-sm">
         <thead>
             <tr>
@@ -18,18 +19,36 @@
                 <td>Leon</td>
                 <td>Admin</td>
                 <td class="td-action">
-                    <a href="#" class="btn btn-sm btn-secondary">View</a>
+                    <a href="/users/view" class="btn btn-sm btn-secondary">View</a>
                 </td>
                 <td class="td-action">
-                    <a href="#" class="btn btn-sm btn-success">Edit</a>
+                    <a href="/users/edit" class="btn btn-sm btn-success">Edit</a>
                 </td>
                 <td class="td-action">
-                    <a href="#" class="btn btn-sm btn-warning">Delete</a>
+                    <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Delete</button>
                 </td>
             </tr>
         </tbody>
     </table>
 
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Delete User</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Do you want to delete the user?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <%- include('../../../views/layouts/system/footer') %>

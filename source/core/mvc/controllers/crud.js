@@ -4,10 +4,34 @@
 
 module.exports = function(app, Model) {
     /**
-     * URL :
+     * URL : /users
      * Method : GET
      */
      app.get('/users', Model.select, function(req, res) {
-         res.render('core/mvc/views/index', { title: 'Home', navLinkCss: {}, data: req.data });
+         res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data });
+     });
+
+    /**
+     * URL : /users/add
+     * Method : GET
+     */
+     app.get('/users/add', function(req, res) {
+         res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {} });
+     });
+
+    /**
+     * URL : /users/view
+     * Method : GET
+     */
+     app.get('/users/view', function(req, res) {
+         res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {} });
+     });
+
+    /**
+     * URL : /users/add
+     * Method : GET
+     */
+     app.get('/users/edit', function(req, res) {
+         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {} });
      });
 }
