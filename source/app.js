@@ -31,7 +31,33 @@ require('./modules/website/init')(app);
 var Module = {
     entity: 'Users',
     labelEntity: 'User',
+    form: [
+        {
+            name: 'username',
+            label: 'Username',
+            required: 'required',
+            placeholder: 'name@example.com',
+            type: 'email'
+        },
+        {
+            name: 'role',
+            label: 'Role',
+            required: 'required',
+            type: 'select',
+            options: [
+                {
+                    value: 1,
+                    label: 'Admin'
+                },
+                {
+                    value: 2,
+                    label: 'User'
+                },
+            ],
+        },
+    ],
 };
+
 require('./core/mvc/init')(app, Module);
 
 /**

@@ -1,5 +1,5 @@
 <form>
-    <% for (let input of form.inputs) { %>
+    <% for (let input of form) { %>
         <div class="mb-3">
             <label for="<%= input.name %>" class="form-label"><%= input.label %></label>
             <% if ('select' === input.type) { %>
