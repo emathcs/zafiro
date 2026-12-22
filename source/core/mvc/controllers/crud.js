@@ -23,7 +23,7 @@ module.exports = function(app, Module) {
      * URL : /users/view
      * Method : GET
      */
-    app.get('/' + Module.route + '/view', function(req, res) {
+    app.get('/' + Module.route + '/view/:id' , function(req, res) {
         res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {}, moduleInformation: Module.information  });
     });
 
@@ -31,7 +31,7 @@ module.exports = function(app, Module) {
      * URL : /users/add
      * Method : GET
      */
-    app.get('/' + Module.route + '/edit', function(req, res) {
+    app.get('/' + Module.route + '/edit/:id', function(req, res) {
         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.form });
     });
 }
