@@ -5,18 +5,13 @@
 
     <table class="table table-bordered table-striped table-sm">
         <tbody>
-            <tr>
-                <th scope="row">Id</th>
-                <td>1</td>
-            </tr>
-            <tr>
-                <th scope="row">Username</th>
-                <td>emathcs@gmail.com</td>
-            </tr>
-            <tr>
-                <th scope="row">Role</th>
-                <td>Admin</td>
-            </tr>
+
+            <% for (let i = 0; i < data.length; i++) { %>
+                <tr>
+                    <th scope="row">Lorem</th>
+                    <td><%= data[i]%></td>
+                </tr>
+            <% } %>
         </tbody>
     </table>
 
