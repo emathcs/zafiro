@@ -7,7 +7,7 @@ module.exports = function(app, Module) {
      * URL : /users
      * Method : GET
      */
-    app.get('/' + Module.route, Module.Model.select, function(req, res) {
+    app.get('/' + Module.route, Module.select, function(req, res) {
         res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data, moduleInformation: Module.information });
     });
 

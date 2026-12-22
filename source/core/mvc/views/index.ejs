@@ -14,20 +14,23 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <th scope="row">1</th>
-                <td>Leon</td>
-                <td>Admin</td>
-                <td class="td-action">
-                    <a href="/<%= moduleInformation.route %>/view" class="btn btn-sm btn-secondary">View</a>
-                </td>
-                <td class="td-action">
-                    <a href="/<%= moduleInformation.route %>/edit" class="btn btn-sm btn-success">Edit</a>
-                </td>
-                <td class="td-action">
-                    <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Delete</button>
-                </td>
-            </tr>
+            <% for (item of data) { %>
+                <tr>
+                    <th scope="row"><%= item[0] %></th>
+                    <% for (let i = 1; i < item.length; i++) { %>
+                        <td><%= item[i] %></td>
+                    <% } %>
+                    <td class="td-action">
+                        <a href="/<%= moduleInformation.route %>/view" class="btn btn-sm btn-secondary">View</a>
+                    </td>
+                    <td class="td-action">
+                        <a href="/<%= moduleInformation.route %>/edit" class="btn btn-sm btn-success">Edit</a>
+                    </td>
+                    <td class="td-action">
+                        <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Delete</button>
+                    </td>
+                </tr>
+            <% } %>
         </tbody>
     </table>
 

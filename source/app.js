@@ -57,6 +57,20 @@ var Module = {
     ],
     labelEntity: 'User',
     route: 'users',
+    simulation: {
+        data: [
+            [
+                1,
+                'emathcs@gmail.com',
+                'admin'
+            ],
+            [
+                2,
+                'example@gmail.com',
+                'user'
+            ],
+        ],
+    }
 };
 
 require('./core/mvc/init')(app, Module);

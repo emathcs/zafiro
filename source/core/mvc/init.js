@@ -4,7 +4,7 @@
 
 module.exports = function(app, Module) {
     // Model
-    Module.Model = require('./models/crud');
+    require('./models/crud')(Module);
     // Module information
     Module.information = {
         entity: Module.entity,
