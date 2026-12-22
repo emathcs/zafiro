@@ -6,10 +6,10 @@
     <table class="table table-bordered table-striped table-sm">
         <tbody>
 
-            <% for (let i = 0; i < data.length; i++) { %>
+            <% for (item of fields) { %>
                 <tr>
-                    <th scope="row">Lorem</th>
-                    <td><%= data[i]%></td>
+                    <th scope="row"><%= item.label %></th>
+                    <td><%= data[item.field] %></td>
                 </tr>
             <% } %>
         </tbody>

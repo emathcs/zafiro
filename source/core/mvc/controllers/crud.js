@@ -24,7 +24,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/view/:id', Module.selectById, function(req, res) {
-        res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {}, moduleInformation: Module.information, data: req.data });
+        res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {}, moduleInformation: Module.information, data: req.data, fields: Module.simulation.view });
     });
 
     /**

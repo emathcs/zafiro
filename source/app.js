@@ -46,11 +46,11 @@ var Module = {
             options: [
                 {
                     value: 1,
-                    label: 'Admin'
+                    label: 'Admin',
                 },
                 {
                     value: 2,
-                    label: 'User'
+                    label: 'User',
                 },
             ],
         },
@@ -59,16 +59,30 @@ var Module = {
     route: 'users',
     simulation: {
         data: [
-            [
-                1,
-                'emathcs@gmail.com',
-                'admin'
-            ],
-            [
-                2,
-                'example@gmail.com',
-                'user'
-            ],
+            {
+                id: 1,
+                username: 'emathcs@gmail.com',
+                role: 'Admin'
+            },
+            {
+                id: 2,
+                username: 'example@gmail.com',
+                role: 'User'
+            },
+        ],
+        view: [
+            {
+                field: 'id',
+                label: 'Id',
+            },
+            {
+                field: 'username',
+                label: 'Username',
+            },
+            {
+                field: 'role',
+                label: 'Role',
+            },
         ],
     }
 };
