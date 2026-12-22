@@ -2,12 +2,12 @@
  * CRUD
  */
 
-module.exports = function(app) {
+module.exports = function(app, Model) {
     /**
      * URL :
      * Method : GET
      */
-     app.get('/users', function(req, res, next) {
-         res.render('core/mvc/views/index', { title: 'Home', navLinkCss: {} });
+     app.get('/users', Model.select, function(req, res) {
+         res.render('core/mvc/views/index', { title: 'Home', navLinkCss: {}, data: req.data });
      });
 }
