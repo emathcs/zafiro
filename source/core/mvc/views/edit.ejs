@@ -3,7 +3,7 @@
 <div class="col-12">
     <h1><%= title %></h1>
 
-    <%- include('./form', { label: 'Update information', entity: moduleInformation.labelEntity.entity, form: form }) %>
+    <%- include('./form', { label: 'Update information', moduleInformation: moduleInformation, form: form }) %>
 </div>
 
 <%- include('../../../views/layouts/system/footer') %>

@@ -30,7 +30,6 @@ require('./modules/website/init')(app);
 // Users
 var Module = {
     entity: 'Users',
-    labelEntity: 'User',
     form: [
         {
             name: 'username',
@@ -56,6 +55,8 @@ var Module = {
             ],
         },
     ],
+    labelEntity: 'User',
+    route: 'users',
 };
 
 require('./core/mvc/init')(app, Module);

@@ -1,7 +1,7 @@
 <%- include('../../../views/layouts/system/header') %>
 
 <div class="col-12">
-    <a href="/users/add" class="btn btn-primary btn-sm">Add <%= moduleInformation.labelEntity %></a>
+    <a href="/<%= moduleInformation.route %>/add" class="btn btn-primary btn-sm">Add <%= moduleInformation.labelEntity %></a>
     <br/>
     <br/>
     <table class="table table-bordered table-striped table-sm">
@@ -19,10 +19,10 @@
                 <td>Leon</td>
                 <td>Admin</td>
                 <td class="td-action">
-                    <a href="/users/view" class="btn btn-sm btn-secondary">View</a>
+                    <a href="/<%= moduleInformation.route %>/view" class="btn btn-sm btn-secondary">View</a>
                 </td>
                 <td class="td-action">
-                    <a href="/users/edit" class="btn btn-sm btn-success">Edit</a>
+                    <a href="/<%= moduleInformation.route %>/edit" class="btn btn-sm btn-success">Edit</a>
                 </td>
                 <td class="td-action">
                     <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Delete</button>
