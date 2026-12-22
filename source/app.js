@@ -28,7 +28,11 @@ var router = express.Router();
 require('./modules/website/init')(app);
 
 // Users
-require('./core/mvc/init')(app);
+var Module = {
+    entity: 'Users',
+    labelEntity: 'User',
+};
+require('./core/mvc/init')(app, Module);
 
 /**
  * End modules

@@ -2,9 +2,14 @@
  * MVC
  */
 
-module.exports = function(app) {
+module.exports = function(app, Module) {
     // Model
-    var Model = require('./models/crud');
+    Module.Model = require('./models/crud');
+    // Module information
+    Module.information = {
+        entity: Module.entity,
+        labelEntity: Module.labelEntity,
+    };
     // Controller
-    require('./controllers/crud')(app, Model);
+    require('./controllers/crud')(app, Module);
 }
