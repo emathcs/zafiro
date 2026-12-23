@@ -16,15 +16,14 @@
         <tbody>
             <% for (item of data) { %>
                 <tr>
-                    <th scope="row"><%= item[0] %></th>
-                    <% for (let i = 1; i < item.length; i++) { %>
-                        <td><%= item[i] %></td>
+                    <% for (field of fields) { %>
+                        <td><%= item[field.field] %></td>
                     <% } %>
                     <td class="td-action">
-                        <a href="/<%= moduleInformation.route %>/view/<%= item[0] %>" class="btn btn-sm btn-secondary">View</a>
+                        <a href="/<%= moduleInformation.route %>/view/<%= item.id %>" class="btn btn-sm btn-secondary">View</a>
                     </td>
                     <td class="td-action">
-                        <a href="/<%= moduleInformation.route %>/edit/<%= item[0] %>" class="btn btn-sm btn-success">Edit</a>
+                        <a href="/<%= moduleInformation.route %>/edit/<%= item.id %>" class="btn btn-sm btn-success">Edit</a>
                     </td>
                     <td class="td-action">
                         <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-model-id="<%= item[0] %>">Delete</button>

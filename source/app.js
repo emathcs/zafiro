@@ -70,6 +70,20 @@ var Module = {
                 role: 'User'
             },
         ],
+        index: [
+            {
+                field: 'id',
+                label: 'Id',
+            },
+            {
+                field: 'username',
+                label: 'Username',
+            },
+            {
+                field: 'role',
+                label: 'Role',
+            },
+        ],
         view: [
             {
                 field: 'id',

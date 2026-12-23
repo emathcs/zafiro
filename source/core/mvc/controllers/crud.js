@@ -8,7 +8,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route, Module.select, function(req, res) {
-        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data, moduleInformation: Module.information });
+        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data, moduleInformation: Module.information, fields: Module.simulation.index });
     });
 
     /**
