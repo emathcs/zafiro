@@ -84,6 +84,11 @@ var Module = {
                 label: 'Role',
             },
         ],
+        add: {
+            id: '',
+            username: '',
+            role: '',
+        },
         view: [
             {
                 field: 'id',
