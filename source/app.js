@@ -25,7 +25,11 @@ app.use('/js', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/
  */
 var router = express.Router();
 
-require('./modules/website/init')(app);
+require('./app/website/init')(app);
+
+var Module = {};
+Module.users = require('./app/modules/users');
+require('./core/mvc/init')(app, Module.users);
 
 /**
  * End modules

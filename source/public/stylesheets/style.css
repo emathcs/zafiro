@@ -46,3 +46,9 @@ h2 .navbar-brand {
 .main {
     margin-top: 2rem;
 }
+
+/* Tables */
+.td-action {
+    width: 30px;
+    text-align: center;
+}

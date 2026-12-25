@@ -1,0 +1,22 @@
+<form>
+    <% for (let input of form) { %>
+        <div class="mb-3">
+            <label for="<%= input.name %>" class="form-label"><%= input.label %></label>
+            <% if ('select' === input.type) { %>
+                <select class="form-select" aria-label="<%= input.label %>" <%= input.required %> value="<%= data[input.name] %>">
+                    <option>Select an option</option>
+                    <% for (let option of input.options) { %>
+                        <option value="<%= option.value %>" <% if (option.label === data[input.name]) { %>selected<% }%>><%= option.label %></option>
+                    <% } %>
+                </select>
+            <% } else { %>
+                <input type="<%= input.type %>" class="form-control" id="<%= input.name %>" name="<%= input.name %>" placeholder="<%= input.placeholder %>" <%= input.required %> value="<%= data[input.name] %>">
+            <% } %>
+        </div>
+    <% } %>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary"><%= label %></button>
+        <a href="/<%= moduleInformation.route %>" class="btn btn-secondary">Go to <%= moduleInformation.entity %></a>
+    </div>
+</form>

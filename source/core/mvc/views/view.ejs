@@ -1,0 +1,24 @@
+<%- include('../../../views/layouts/system/header') %>
+
+<div class="col-12">
+    <h1><%= title %></h1>
+
+    <table class="table table-bordered table-striped table-sm">
+        <tbody>
+
+            <% for (item of fields) { %>
+                <tr>
+                    <th scope="row"><%= item.label %></th>
+                    <td><%= data[item.field] %></td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <a href="/<%= moduleInformation.route %>/edit/<%= data.id %>" class="btn btn-primary">Edit information</a>
+        <a href="/<%= moduleInformation.route %>" class="btn btn-secondary">Go to <%= moduleInformation.entity %></a>
+    </div>
+</div>
+
+<%- include('../../../views/layouts/system/footer') %>

@@ -2,6 +2,7 @@
  * Website module
  */
 
+const base = 'app';
 const getNavLink = require('../tools/menu');
 
 module.exports = function(app) {
@@ -13,7 +14,7 @@ module.exports = function(app) {
     app.get('/', function(req, res, next) {
         var navLinkCss = getNavLink();
         navLinkCss.home = 'active';
-        res.render('modules/website/views/index', { title: 'Home', navLinkCss: navLinkCss });
+        res.render(base + '/website/views/index', { title: 'Home', navLinkCss: navLinkCss });
     });
 
     /**
@@ -23,7 +24,7 @@ module.exports = function(app) {
     app.get('/about', function(req, res, next) {
         var navLinkCss = getNavLink();
         navLinkCss.about = 'active';
-        res.render('modules/website/views/about', { title: 'About', navLinkCss: navLinkCss });
+        res.render(base + '/website/views/about', { title: 'About', navLinkCss: navLinkCss });
     });
 
     /**
@@ -33,6 +34,6 @@ module.exports = function(app) {
     app.get('/contact', function(req, res, next) {
         var navLinkCss = getNavLink();
         navLinkCss.contact = 'active';
-        res.render('modules/website/views/contact', { title: 'Contact', navLinkCss: navLinkCss });
+        res.render(base + '/website/views/contact', { title: 'Contact', navLinkCss: navLinkCss });
     });
 }

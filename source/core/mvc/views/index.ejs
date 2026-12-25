@@ -1,0 +1,56 @@
+<%- include('../../../views/layouts/system/header') %>
+
+<div class="col-12">
+    <a href="/<%= moduleInformation.route %>/add" class="btn btn-primary btn-sm">Add <%= moduleInformation.labelEntity %></a>
+    <br/>
+    <br/>
+    <table class="table table-bordered table-striped table-sm">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Username</th>
+                <th scope="col">Role</th>
+                <th scope="col" colspan="3" class="td-action">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for (item of data) { %>
+                <tr>
+                    <% for (field of fields) { %>
+                        <td><%= item[field.field] %></td>
+                    <% } %>
+                    <td class="td-action">
+                        <a href="/<%= moduleInformation.route %>/view/<%= item.id %>" class="btn btn-sm btn-secondary">View</a>
+                    </td>
+                    <td class="td-action">
+                        <a href="/<%= moduleInformation.route %>/edit/<%= item.id %>" class="btn btn-sm btn-success">Edit</a>
+                    </td>
+                    <td class="td-action">
+                        <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-model-id="<%= item[0] %>">Delete</button>
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Delete <%= moduleInformation.labelEntity %></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Do you want to delete the <%= moduleInformation.labelEntity %>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../../views/layouts/system/footer') %>
