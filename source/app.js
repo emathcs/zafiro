@@ -27,16 +27,6 @@ var router = express.Router();
 
 require('./modules/website/init')(app);
 
-// Database driver
-var dbDriver = require('./core/database/driver')('zafiro', 'admin', 'adminpass');
-dbDriver.sync({ force: true }).then(function(err) {
-    if (!err) {
-        console.log('An error occurred while creating the table: ', err);
-    } else {
-        console.log('It worked!');
-    }
-});
-
 // Users
 var Module = {
     entity: 'Users',
