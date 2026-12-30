@@ -75,4 +75,51 @@ module.exports = {
             },
         },
     ],
+    simulation: {
+        data: [
+            {
+                id: 1,
+                username: 'emathcs@gmail.com',
+                role: 'Admin'
+            },
+            {
+                id: 2,
+                username: 'example@gmail.com',
+                role: 'User'
+            },
+        ],
+        index: [
+            {
+                field: 'id',
+                label: 'Id',
+            },
+            {
+                field: 'username',
+                label: 'Username',
+            },
+            {
+                field: 'role',
+                label: 'Role',
+            },
+        ],
+        add: {
+            id: '',
+            username: '',
+            role: '',
+        },
+        view: [
+            {
+                field: 'id',
+                label: 'Id',
+            },
+            {
+                field: 'username',
+                label: 'Username',
+            },
+            {
+                field: 'role',
+                label: 'Role',
+            },
+        ],
+    },
 };

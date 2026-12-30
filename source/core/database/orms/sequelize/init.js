@@ -3,6 +3,9 @@
  */
 
 module.exports = function (dbDriver, Module) {
-    // Create the model
+    // Mapping the table
     Module.model = dbDriver.define(Module.database.name, Module.database.schema);
+
+    // Actions
+    require('./actions/crud')(Module);
 }

@@ -8,9 +8,8 @@ module.exports = function(app, database, Module) {
     // Database
     require('./../database/init')(database.driver, Module);
 
-    /*
     // Model
-    require('./models/crud')(Module);
+    //require('./models/crud')(Module);
     // Module information
     Module.information = {
         entity: Module.entity,
@@ -18,9 +17,6 @@ module.exports = function(app, database, Module) {
         route: Module.route,
     };
 
-    // Model
-    require('./../database/init')(database.driver, Module);
     // Controller
     require('./controllers/crud')(app, Module);
-    */
 }
