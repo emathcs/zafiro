@@ -19,7 +19,7 @@ module.exports = {
                 "name": "username",
                 "label": "Username",
                 "placeholder": "somename@somedomain.com",
-                "required": true,
+                "required": 'required',
             },
             "visible": {
                 "index": true,
@@ -36,13 +36,13 @@ module.exports = {
                 "name": "password",
                 "label": "Password",
                 "placeholder": "Password",
-                "required": true,
+                "required": 'required',
             },
             "visible": {
                 "index": false,
-                "form": false,
+                "form": true,
                 "view": false,
-                "edit": false,
+                "edit": true,
             },
         },
         {
@@ -53,7 +53,7 @@ module.exports = {
                 "name": "role",
                 "label": "Role",
                 "placeholder": "Role",
-                "required": true,
+                "required": 'required',
                 "options": [
                     {
                         "id": 1,
@@ -70,8 +70,8 @@ module.exports = {
             "visible": {
                 "index": true,
                 "form": true,
-                "view": false,
-                "edit": false,
+                "view": true,
+                "edit": true,
             },
         },
     ],
