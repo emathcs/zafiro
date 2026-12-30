@@ -10,8 +10,12 @@
  */
 
 module.exports = function (Module, orm) {
-    // Form
-    Module.form = [];
+    // Views
+    Module.views = {};
+    Module.views.index = [];
+    Module.views.form = [];
+    Module.views.view = [];
+    Module.views.edit = [];
     // Database
     Module.database = {};
     // Table
@@ -26,5 +30,22 @@ module.exports = function (Module, orm) {
         // Schema
         var field = Module.attributes[i].input.name;
         Module['database']['schema'][field] = { type: orm.STRING };
+
+        // Index
+        if (Module.attributes[i].visible.index) {
+            Module.views.index.push(Module.attributes[i].input);
+        }
+        // Form
+        if (Module.attributes[i].visible.form) {
+            Module.views.form.push(Module.attributes[i].input);
+        }
+        // Form
+        if (Module.attributes[i].visible.view) {
+            Module.views.view.push(Module.attributes[i].input);
+        }
+        // Form
+        if (Module.attributes[i].visible.edit) {
+            Module.views.edit.push(Module.attributes[i].input);
+        }
     }
 }

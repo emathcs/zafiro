@@ -18,7 +18,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/add', function(req, res) {
-        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.before.form, data: Module.simulation.add });
+        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.form, data: Module.simulation.add });
     });
 
     /**
@@ -34,6 +34,6 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/edit/:id', Module.database.actions.selectById, function(req, res) {
-        res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.before.form, data: req.data });
+        res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
     });
 }
