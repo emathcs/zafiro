@@ -9,23 +9,18 @@
  *
  */
 
-module.exports = function (Module, entity, orm) {
-    var index = entity.name;
-    // Init the module
-    Module[index] = {};
-    // Module name
-    Module[index]['name'] = entity.name;
-    // CRUD route
-    Module[index]['route'] = entity.route;
-    // Entity name
-    Module[index]['entity'] = entity.route;
+module.exports = function (Module, orm) {
+    // Database
+    Module.database = {};
+    // Table
+    Module['database']['name'] = Module.entity;
     // Schema
-    Module[index]['schema'] = {};
+    Module['database']['schema'] = {};
     // Total
-    var total = entity.attributes.length;
+    var total = Module.attributes.length;
     for (var i = 0; i < total; i++) {
         // Schema
-        var field = entity.attributes[i].input.name;
-        Module[index]['schema'][field] = { type: orm.STRING };
+        var field = Module.attributes[i].input.name;
+        Module['database']['schema'][field] = { type: orm.STRING };
     }
 }

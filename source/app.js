@@ -28,12 +28,16 @@ var router = express.Router();
 require('./app/website/init')(app);
 
 // Database
-const dbDriver = require('./core/database/tools/driver')('zafiro', 'admin', 'adminpass');
-require('./core/database/tools/sync')(dbDriver, true);
+var database = {
+    orm: require('sequelize'),
+    driver: require('./core/database/tools/driver')('zafiro', 'admin', 'adminpass')
+};
+require('./core/database/tools/sync')(database.driver, true);
 
 var Module = {};
-Module.users = require('./app/modules/users');
-require('./core/mvc/init')(app, Module.users);
+
+Module.Users = require('./app/modules/users');
+require('./core/mvc/init')(app, database, Module.Users);
 
 /**
  * End modules
