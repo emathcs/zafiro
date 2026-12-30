@@ -40,7 +40,7 @@ module.exports = {
             },
             "visible": {
                 "index": false,
-                "form": true,
+                "add": true,
                 "view": false,
                 "edit": true,
             },
@@ -69,7 +69,7 @@ module.exports = {
             },
             "visible": {
                 "index": true,
-                "form": true,
+                "add": true,
                 "view": true,
                 "edit": true,
             },

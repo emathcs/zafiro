@@ -18,7 +18,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/add', function(req, res) {
-        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.form, data: Module.simulation.add });
+        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
     });
 
     /**

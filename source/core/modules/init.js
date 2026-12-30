@@ -13,7 +13,7 @@ module.exports = function (Module, orm) {
     // Views
     Module.views = {};
     Module.views.index = [];
-    Module.views.form = [];
+    Module.views.add = [];
     Module.views.view = [];
     Module.views.edit = [];
     // Database
@@ -36,8 +36,8 @@ module.exports = function (Module, orm) {
             Module.views.index.push(Module.attributes[i].input);
         }
         // Form
-        if (Module.attributes[i].visible.form) {
-            Module.views.form.push(Module.attributes[i].input);
+        if (Module.attributes[i].visible.add) {
+            Module.views.add.push(Module.attributes[i].input);
         }
         // Form
         if (Module.attributes[i].visible.view) {
