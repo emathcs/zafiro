@@ -12,14 +12,6 @@ module.exports = function(app, Module) {
     });
 
     /**
-     * URL : /users
-     * Method : GET
-     */
-    app.get('/' + Module.route + '/page/:page/limit/:limit', Module.database.actions.search, function(req, res) {
-        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data.records, moduleInformation: Module.information, fields: Module.simulation.index });
-    });
-
-    /**
      * URL : /users/add
      * Method : GET
      */
