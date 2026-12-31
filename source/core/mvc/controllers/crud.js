@@ -31,7 +31,7 @@ module.exports = function(app, Module) {
     });
 
     /**
-     * URL : /users/view
+     * URL : /users/view/:id
      * Method : GET
      */
     app.get('/' + Module.route + '/view/:id', Module.database.actions.selectById, function(req, res) {
@@ -39,7 +39,7 @@ module.exports = function(app, Module) {
     });
 
     /**
-     * URL : /users/add
+     * URL : /users/edit/:id
      * Method : GET
      */
     app.get('/' + Module.route + '/edit/:id', Module.database.actions.selectById, function(req, res) {
