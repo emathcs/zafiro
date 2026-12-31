@@ -19,14 +19,11 @@ module.exports = function(app, Module) {
      */
     app.get('/' + Module.route + '/add', function(req, res) {
         res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
-    });
-
-     /**
-     * URL : /users/add
-     * Method : POST
-     */
-    app.post('/' + Module.route + '/add', Module.database.actions.create, function(req, res) {
-        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
+    }).post('/' + Module.route + '/add', Module.database.actions.create, function(req, res) {
+        if (!req.data.error) {
+            return res.redirect('/' + Module.route + '/view/' + req.data.id);
+        }
+        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: req.data });
     });
 
     /**
