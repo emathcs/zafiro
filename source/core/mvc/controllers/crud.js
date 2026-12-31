@@ -40,5 +40,10 @@ module.exports = function(app, Module) {
      */
     app.get('/' + Module.route + '/edit/:id', Module.database.actions.selectById, function(req, res) {
         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
+    }).post('/' + Module.route + '/edit/:id', Module.database.actions.update, function(req, res) {
+         if (!req.data.error) {
+            return res.redirect('/' + Module.route + '/view/' + req.data.id);
+         }
+        res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
     });
 }
