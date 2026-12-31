@@ -23,7 +23,7 @@ module.exports = {
             },
             "visible": {
                 "index": true,
-                "form": true,
+                "add": true,
                 "view": true,
                 "edit": true,
             },
