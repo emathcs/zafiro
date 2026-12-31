@@ -12,6 +12,22 @@ module.exports = function (Module) {
     }
 
     /**
+     *  INSERT INTO table_name VALUES
+     */
+    Module.database.actions.create = function (req, res, callback) {
+        // Create a new record on the database
+        Module.model.create(req.body).then(function (record) {
+            req.data = record;
+            req.error = false;
+            callback();
+        }).catch(function (error) {
+            res.data = {};
+            res.error = error;
+            callback();
+        });
+    }
+
+    /**
      *  SELECT * FROM table_name WHERE id=:id
      */
     Module.database.actions.selectById = function (req, res, callback) {
