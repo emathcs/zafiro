@@ -21,6 +21,15 @@ module.exports = function(app, Module) {
         res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
     });
 
+     /**
+     * URL : /users/add
+     * Method : POST
+     */
+    app.post('/' + Module.route + '/add', Module.database.actions.create, function(req, res) {
+        console.log(req.data);
+        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
+    });
+
     /**
      * URL : /users/view
      * Method : GET
