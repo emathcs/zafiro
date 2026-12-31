@@ -32,7 +32,7 @@ var database = {
     orm: require('sequelize'),
     driver: require('./core/database/tools/driver')('zafiro', 'admin', 'adminpass')
 };
-require('./core/database/tools/sync')(database.driver, true);
+require('./core/database/tools/sync')(database.driver, false);
 
 var Module = {};
 
