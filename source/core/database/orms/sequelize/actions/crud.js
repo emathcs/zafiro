@@ -46,4 +46,24 @@ module.exports = function (Module) {
             callback();
         });
     }
+
+    /**
+     * Update
+     */
+    Module.database.actions.update = function (req, res, next) {
+        var conditions = req.conditions || {};
+        conditions.where = conditions.where || {};
+        // Set id
+        conditions.where.id = req.param('id');
+        // Update the record by id
+        Module.model.update(req.body, conditions).then(function () {
+            res.error = false;
+            req.data = { id: req.param('id')};
+            next();
+        }).catch(function (error) {
+            req.data = {};
+            res.error = error;
+            next();
+        });
+    }
 }
