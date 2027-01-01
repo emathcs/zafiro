@@ -4,14 +4,6 @@
 
 module.exports = function (Module) {
     /**
-     *  SELECT * FROM table_name
-     */
-    Module.database.actions.select = function (req, res, callback) {
-        req.data = Module.simulation.data;
-        return callback();
-    }
-
-    /**
      *  INSERT INTO table_name VALUES
      */
     Module.database.actions.create = function (req, res, callback) {
@@ -30,7 +22,7 @@ module.exports = function (Module) {
     /**
      *  SELECT * FROM table_name WHERE id=:id
      */
-    Module.database.actions.selectById = function (req, res, callback) {
+    Module.database.actions.read = function (req, res, callback) {
         var conditions = req.conditions || {};
         conditions.where = conditions.where || {};
         // Set id
@@ -50,7 +42,7 @@ module.exports = function (Module) {
     /**
      * Update
      */
-    Module.database.actions.update = function (req, res, next) {
+    Module.database.actions.update = function (req, res, callback) {
         var conditions = req.conditions || {};
         conditions.where = conditions.where || {};
         // Set id
@@ -59,11 +51,31 @@ module.exports = function (Module) {
         Module.model.update(req.body, conditions).then(function () {
             res.error = false;
             req.data = { id: req.param('id')};
-            next();
+            callback();
         }).catch(function (error) {
             req.data = {};
             res.error = error;
-            next();
+            callback();
+        });
+    }
+
+    /**
+     * DELETE FROM table_name WHERE id=%d
+     */
+    Module.database.actions.delete = function (req, res, callback) {
+        var conditions = req.conditions || {};
+        conditions.where = conditions.where || {};
+        // Set id
+        conditions.where.id = req.param('id');
+        // Delete
+        Module.model.destroy(conditions).then(function () {
+            res.error = false;
+            req.data = { id: req.param('id') };
+            callback();
+        }).catch(function (error) {
+            req.data = {};
+            res.error = error;
+            callback();
         });
     }
 }

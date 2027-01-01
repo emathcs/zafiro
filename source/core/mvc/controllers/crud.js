@@ -12,6 +12,8 @@ module.exports = function(app, Module) {
     });
 
     /**
+     * Create
+     *
      * URL : /users/add
      * Method : GET
      */
@@ -20,6 +22,8 @@ module.exports = function(app, Module) {
     });
 
     /**
+     * Create
+     *
      * URL : /users/add
      * Method : POST
      */
@@ -31,22 +35,28 @@ module.exports = function(app, Module) {
     });
 
     /**
+     * Read
+     *
      * URL : /users/view/:id
      * Method : GET
      */
-    app.get('/' + Module.route + '/view/:id', Module.database.actions.selectById, function(req, res) {
+    app.get('/' + Module.route + '/view/:id', Module.database.actions.read, function(req, res) {
         res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {}, moduleInformation: Module.information, data: req.data, fields: Module.simulation.view });
     });
 
     /**
+     * Update
+     *
      * URL : /users/edit/:id
      * Method : GET
      */
-    app.get('/' + Module.route + '/edit/:id', Module.database.actions.selectById, function(req, res) {
+    app.get('/' + Module.route + '/edit/:id', Module.database.actions.read, function(req, res) {
         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
     });
 
     /**
+     * Update
+     *
      * URL : /users/edit/:id
      * Method : POST
      */
@@ -55,5 +65,15 @@ module.exports = function(app, Module) {
             return res.redirect('/' + Module.route + '/view/' + req.data.id);
         }
         res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
+    });
+
+    /**
+     * Delete
+     *
+     * URL: /users/delete/:id
+     * Method: POST
+     */
+    app.post('/' + Module.route + '/delete/:id', Module.database.actions.delete, function (req, res) {
+        return res.redirect('/' + Module.route);
     });
 }
