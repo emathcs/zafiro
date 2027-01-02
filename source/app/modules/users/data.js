@@ -1,14 +1,15 @@
 /**
  *
- * Users entity
+ * Users data
  *
  */
 
 module.exports = {
     "id": 1,
+    "entity": "user",
+    "label": "User",
     "name": "Users",
     "route": "users",
-    "entity": "users",
     "description" : "Users",
     "attributes": [
         {
@@ -75,51 +76,4 @@ module.exports = {
             },
         },
     ],
-    simulation: {
-        data: [
-            {
-                id: 1,
-                username: 'emathcs@gmail.com',
-                role: 'Admin'
-            },
-            {
-                id: 2,
-                username: 'example@gmail.com',
-                role: 'User'
-            },
-        ],
-        index: [
-            {
-                field: 'id',
-                label: 'Id',
-            },
-            {
-                field: 'username',
-                label: 'Username',
-            },
-            {
-                field: 'role',
-                label: 'Role',
-            },
-        ],
-        add: {
-            id: '',
-            username: '',
-            role: '',
-        },
-        view: [
-            {
-                field: 'id',
-                label: 'Id',
-            },
-            {
-                field: 'username',
-                label: 'Username',
-            },
-            {
-                field: 'role',
-                label: 'Role',
-            },
-        ],
-    },
 };

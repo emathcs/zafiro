@@ -36,9 +36,7 @@ require('./core/database/tools/sync')(database.driver, false);
 
 var Module = {};
 
-Module.Users = require('./app/modules/users');
-Module.Users.before = require('./app/modules/users-before');
-require('./core/mvc/init')(app, database, Module.Users);
+require('./app/modules/users/init')(app, database, Module);
 
 /**
  * End modules

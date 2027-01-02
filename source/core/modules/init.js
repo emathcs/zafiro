@@ -16,6 +16,12 @@ module.exports = function (Module, orm) {
     Module.views.add = [];
     Module.views.view = [];
     Module.views.edit = [];
+    // Navigation
+    Module.navigation = {
+        "label": Module.label,
+        "name": Module.name,
+        "route": Module.route,
+    };
     // Database
     Module.database = {};
     // Table
