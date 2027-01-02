@@ -8,7 +8,8 @@ module.exports = {
     "id": 1,
     "name": "Users",
     "route": "users",
-    "entity": "users",
+    "entity": "user",
+    "label": "User",
     "description" : "Users",
     "attributes": [
         {
