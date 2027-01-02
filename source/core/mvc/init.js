@@ -1,5 +1,5 @@
 /**
- * MVC
+ * MVC init
  */
 
 module.exports = function(app, database, Module) {
@@ -8,8 +8,6 @@ module.exports = function(app, database, Module) {
     // Database
     require('./../database/init')(database.driver, Module);
 
-    // Model
-    //require('./models/crud')(Module);
     // Module information
     Module.information = {
         entity: Module.entity,

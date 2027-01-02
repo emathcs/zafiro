@@ -1,5 +1,5 @@
 /**
- * Search
+ * Search methods
  */
 
 module.exports = function (Module) {

@@ -1,5 +1,5 @@
 /**
- *
+ * Init the database
  */
 
 module.exports = function (dbDriver, Module) {

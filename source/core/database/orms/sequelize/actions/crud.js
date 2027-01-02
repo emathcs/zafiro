@@ -1,10 +1,10 @@
 /**
- * Actions
+ * CRUD actions
  */
 
 module.exports = function (Module) {
     /**
-     *  INSERT INTO table_name VALUES
+     *  INSERT INTO table_name VALUES ()
      */
     Module.database.actions.create = function (req, res, callback) {
         // Create a new record on the database
@@ -20,7 +20,7 @@ module.exports = function (Module) {
     }
 
     /**
-     *  SELECT * FROM table_name WHERE id=:id
+     *  SELECT * FROM table_name WHERE id=%d
      */
     Module.database.actions.read = function (req, res, callback) {
         var conditions = req.conditions || {};
@@ -40,7 +40,7 @@ module.exports = function (Module) {
     }
 
     /**
-     * Update
+     * UPDATE table_name SET fields=values WHERE id=%d
      */
     Module.database.actions.update = function (req, res, callback) {
         var conditions = req.conditions || {};
