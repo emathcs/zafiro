@@ -8,7 +8,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route, Module.database.actions.search, function(req, res) {
-        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data.records, navigation: Module.navigation, fields: Module.simulation.index });
+        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data.records, navigation: Module.navigation, fields: Module.views.index });
     });
 
     /**
@@ -18,7 +18,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/add', function(req, res) {
-        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.simulation.add });
+        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.views.add });
     });
 
     /**
@@ -31,7 +31,7 @@ module.exports = function(app, Module) {
         if (!req.data.error) {
             return res.redirect('/' + Module.route + '/view/' + req.data.id);
         }
-        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.simulation.add });
+        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.views.add });
     });
 
     /**
@@ -41,7 +41,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/view/:id', Module.database.actions.read, function(req, res) {
-        res.render('core/mvc/views/view', { title: 'View ' + Module.label, navLinkCss: {}, navigation: Module.navigation, data: req.data, fields: Module.simulation.view });
+        res.render('core/mvc/views/view', { title: 'View ' + Module.label, navLinkCss: {}, navigation: Module.navigation, data: req.data, fields: Module.views.view });
     });
 
     /**

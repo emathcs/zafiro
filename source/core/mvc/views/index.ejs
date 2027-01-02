@@ -17,7 +17,7 @@
             <% for (item of data) { %>
                 <tr>
                     <% for (field of fields) { %>
-                        <td><%= item[field.field] %></td>
+                        <td><%= item[field.name] %></td>
                     <% } %>
                     <td class="td-action">
                         <a href="/<%= navigation.route %>/view/<%= item.id %>" class="btn btn-sm btn-secondary">View</a>

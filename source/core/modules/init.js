@@ -39,7 +39,7 @@ module.exports = function (Module, orm) {
 
         // Index
         if (Module.attributes[i].visible.index) {
-            Module.views.index.push(Module.attributes[i].input);
+            Module.views.index.push(Module.[i].input);
         }
         // Form
         if (Module.attributes[i].visible.add) {
