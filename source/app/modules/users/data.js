@@ -1,15 +1,15 @@
 /**
  *
- * Users entity
+ * Users data
  *
  */
 
 module.exports = {
     "id": 1,
-    "name": "Users",
-    "route": "users",
     "entity": "user",
     "label": "User",
+    "name": "Users",
+    "route": "users",
     "description" : "Users",
     "attributes": [
         {
