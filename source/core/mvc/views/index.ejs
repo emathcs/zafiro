@@ -26,7 +26,15 @@
                         <a href="/<%= moduleInformation.route %>/edit/<%= item.id %>" class="btn btn-sm btn-success">Edit</a>
                     </td>
                     <td class="td-action">
-                        <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-model-id="<%= item[0] %>">Delete</button>
+                        <form action="<%= moduleInformation.route %>/delete/<%= item.id %>" method="POST">
+                            <!--
+                            <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-model-id="<%= item[0] %>">
+                                Delete
+                            </button>
+                            -->
+                            <input type="hidden" id="id" name="id" value="<%= item.id %>" />
+                            <button type="submit" class="btn btn-sm btn-warning">Delete</button>
+                        </form>
                     </td>
                 </tr>
             <% } %>
@@ -46,7 +54,10 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <form action="<%= moduleInformation.route %>/delete/0" method="POST">
+                        <input type="hidden" id="id" name="id" value="0" />
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
                 </div>
             </div>
         </div>
