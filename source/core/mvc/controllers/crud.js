@@ -8,7 +8,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route, Module.database.actions.search, function(req, res) {
-        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data.records, moduleInformation: Module.information, fields: Module.simulation.index });
+        res.render('core/mvc/views/index', { title: 'Users', navLinkCss: {}, data: req.data.records, navigation: Module.navigation, fields: Module.simulation.index });
     });
 
     /**
@@ -18,7 +18,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/add', function(req, res) {
-        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: Module.simulation.add });
+        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.simulation.add });
     });
 
     /**
@@ -31,7 +31,7 @@ module.exports = function(app, Module) {
         if (!req.data.error) {
             return res.redirect('/' + Module.route + '/view/' + req.data.id);
         }
-        res.render('core/mvc/views/add', { title: 'Add user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.add, data: req.data });
+        res.render('core/mvc/views/add', { title: 'Add ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.add, data: Module.simulation.add });
     });
 
     /**
@@ -41,7 +41,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/view/:id', Module.database.actions.read, function(req, res) {
-        res.render('core/mvc/views/view', { title: 'View user', navLinkCss: {}, moduleInformation: Module.information, data: req.data, fields: Module.simulation.view });
+        res.render('core/mvc/views/view', { title: 'View ' + Module.label, navLinkCss: {}, navigation: Module.navigation, data: req.data, fields: Module.simulation.view });
     });
 
     /**
@@ -51,7 +51,7 @@ module.exports = function(app, Module) {
      * Method : GET
      */
     app.get('/' + Module.route + '/edit/:id', Module.database.actions.read, function(req, res) {
-        res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
+        res.render('core/mvc/views/edit', { title: 'Edit ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.edit, data: req.data });
     });
 
     /**
@@ -64,7 +64,7 @@ module.exports = function(app, Module) {
         if (!req.data.error) {
             return res.redirect('/' + Module.route + '/view/' + req.data.id);
         }
-        res.render('core/mvc/views/edit', { title: 'Edit user', navLinkCss: {}, moduleInformation: Module.information, form: Module.views.edit, data: req.data });
+        res.render('core/mvc/views/edit', { title: 'Edit ' + Module.label, navLinkCss: {}, navigation: Module.navigation, form: Module.views.edit, data: req.data });
     });
 
     /**
