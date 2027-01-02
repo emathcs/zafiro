@@ -1,36 +1,80 @@
 /**
+ *
  * Users entity
+ *
  */
 
 module.exports = {
-    entity: 'Users',
-    form: [
+    "id": 1,
+    "name": "Users",
+    "route": "users",
+    "entity": "users",
+    "description" : "Users",
+    "attributes": [
         {
-            name: 'username',
-            label: 'Username',
-            required: 'required',
-            placeholder: 'name@example.com',
-            type: 'email'
+            "id": 1,
+            "input": {
+                "id": "name",
+                "type": "email",
+                "name": "username",
+                "label": "Username",
+                "placeholder": "somename@somedomain.com",
+                "required": 'required',
+            },
+            "visible": {
+                "index": true,
+                "add": true,
+                "view": true,
+                "edit": true,
+            },
         },
         {
-            name: 'role',
-            label: 'Role',
-            required: 'required',
-            type: 'select',
-            options: [
-                {
-                    value: 1,
-                    label: 'Admin',
-                },
-                {
-                    value: 2,
-                    label: 'User',
-                },
-            ],
+            "id": 2,
+            "input": {
+                "id": "password",
+                "type": "password",
+                "name": "password",
+                "label": "Password",
+                "placeholder": "Password",
+                "required": 'required',
+            },
+            "visible": {
+                "index": false,
+                "add": true,
+                "view": false,
+                "edit": true,
+            },
+        },
+        {
+            "id": 3,
+            "input": {
+                "id": "role",
+                "type": "select",
+                "name": "role",
+                "label": "Role",
+                "placeholder": "Role",
+                "required": 'required',
+                "options": [
+                    {
+                        "id": 1,
+                        "value": "admin",
+                        "label": "Administrator",
+                    },
+                    {
+                        "id": 1,
+                        "value": "agent",
+                        "label": "Agent",
+                    },
+                ],
+            },
+            "visible": {
+                "index": true,
+                "add": true,
+                "view": true,
+                "edit": true,
+            },
         },
     ],
-    labelEntity: 'User',
-    route: 'users',
     simulation: {
         data: [
             {
@@ -77,5 +121,5 @@ module.exports = {
                 label: 'Role',
             },
         ],
-    }
-}
+    },
+};
